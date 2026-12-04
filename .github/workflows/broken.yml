@@ -1,11 +1,10 @@
 name: site-check
-on: 
-  push:
+on: push
 jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - name: checkout
+      - name: Get the code
         uses: actions/checkout@v4
       - name: Read the readme
         run: cat README.md
