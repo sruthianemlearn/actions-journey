@@ -8,7 +8,7 @@ jobs:
       - name: first
         run: | 
           echo "Repository: ${{ github.repository }}"
-          echo "Branch: ${{ github.ref }}"
+          echo "Branch: ${{ github.ref_name }}"
           echo "Event: ${{ github.event_name }}"
           echo "Commit: ${{ github.sha }}"
           echo "Runner OS: ${{ runner.os }}"
