@@ -1,0 +1,24 @@
+name: environment
+on:
+  push:
+env:
+  APP_NAME: journey
+jobs: 
+  environment:
+    runs-on: ubuntu-latest
+    env:
+      LOG_LEVEL: info
+    steps:
+      - name: first
+        run: |
+          echo $APP_NAME
+          echo $LOG_LEVEL
+      - name: second
+        env:
+          LOG_LEVEL: debug
+        run: | 
+          echo $APP_NAME
+          echo $LOG_LEVEL
+        
+
+
