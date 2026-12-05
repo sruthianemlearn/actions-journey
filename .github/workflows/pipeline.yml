@@ -1,0 +1,24 @@
+name: pipeline
+on:
+  push:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - id: first
+        run: | 
+          echo "version=1.2.1" >> $GITHUB_OUTPUT
+    outputs:
+      version: ${{ steps.first.outputs.version }}
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "test"
+  deploy:
+    needs: [build, test]
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "${{ needs.build.outputs.version }}" 
+
+
