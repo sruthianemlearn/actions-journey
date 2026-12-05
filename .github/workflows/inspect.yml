@@ -1,0 +1,15 @@
+name: Second workflow
+on:
+  push:
+jobs:
+  second:
+    runs-on: ubuntu-latest
+    steps:
+      - name: step1
+        uses: actions/checkout@v4
+      - name: step2
+        run: | 
+          uname -a
+          ls -la
+      - name: step3
+        run: find . -type f | wc -l

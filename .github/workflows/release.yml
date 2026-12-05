@@ -1,0 +1,18 @@
+name: parallel
+on:
+  push:
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "I am lint"
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "I am unit-tests"
+  package: 
+    needs: [lint, unit-tests]
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "I am package"
+  
