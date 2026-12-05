@@ -1,0 +1,14 @@
+name: download
+on:
+  push:
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/vache@v4
+        with:
+          path: ~/.cache/pip
+          key: pip-${{ hashFiles('requirements.txt') }}
+          restore-keys: |
+            pip-
+      - run: pip install -r requirements.txt
