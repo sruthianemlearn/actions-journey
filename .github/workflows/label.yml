@@ -1,0 +1,10 @@
+name: build
+on:
+  push:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: first
+        run: echo "${{ format('build-{0}-{1}', github.run_number,github.ref_name) }}"
+
