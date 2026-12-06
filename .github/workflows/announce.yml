@@ -1,0 +1,10 @@
+name: testing
+on:
+  push:
+jobs:
+  testing:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: ./.github/actions/announce
+        with:
+          app-name: pixelpost
