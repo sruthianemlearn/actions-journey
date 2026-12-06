@@ -1,0 +1,16 @@
+name: pass
+on:
+  workflow_call:
+    inputs:
+      environment:
+        type: string
+    secrets:
+      NOTIFY_TOKEN:
+        required: true
+jobs:
+  pass:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "${{ inputs.environment }}"
+          echo "${{ secrets.NOTIFY_TOKEN }}"

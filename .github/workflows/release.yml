@@ -1,0 +1,12 @@
+name: parallel
+on:
+  push:
+jobs:
+  lint:
+    uses: ./.github/workflows/notify.yml
+    with:
+      environment: dev
+    secrets: 
+      NOTIFY_TOKEN: ${{ secrets.NOTIFY_TOKEN }}
+
+  
