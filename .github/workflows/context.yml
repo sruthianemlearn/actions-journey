@@ -1,0 +1,15 @@
+name: context
+on:
+  push:
+jobs:
+  context:
+    runs-on: ubuntu-latest
+    steps:
+      - name: first
+        run: | 
+          echo "Repository: ${{ github.repository }}"
+          echo "Branch: ${{ github.ref_name }}"
+          echo "Event: ${{ github.event_name }}"
+          echo "Commit: ${{ github.sha }}"
+          echo "Runner OS: ${{ runner.os }}"
+       

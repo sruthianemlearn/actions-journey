@@ -1,0 +1,12 @@
+name: comping
+description: comping
+inputs:
+  app-name:
+    description: app-name
+    required: true
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: echo "${{ inputs.app-name }}"  
+

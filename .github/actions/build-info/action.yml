@@ -1,0 +1,9 @@
+name: com
+description: com
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: echo "$GITHUB_REF_NAME"
+    - run: echo "$GITHUB_SHA"
+      shell: bash
