@@ -1,0 +1,9 @@
+name: repo
+on:
+  push:
+jobs:
+  repo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: first
+        run: echo "${{ vars.DEPLOY_REGION }}"
